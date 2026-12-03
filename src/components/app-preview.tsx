@@ -24,7 +24,13 @@ export default function AppPreview() {
               <div className="relative w-48 h-64 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
                 <Image
                   src={`https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&h=500&fit=crop`}
-                  alt={`Step ${step}`}
+                  alt={
+                    step === 1
+                      ? "Mathira Organic Farming app — Browse certified organic products"
+                      : step === 2
+                        ? "Mathira Organic Farming app — Place your organic order"
+                        : "Mathira Organic Farming app — Morning doorstep delivery"
+                  }
                   width={400}
                   height={500}
                   priority

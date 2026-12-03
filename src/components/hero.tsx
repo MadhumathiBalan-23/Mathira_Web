@@ -33,8 +33,9 @@ export default function Hero() {
 
             {/* Subtitle */}
             <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
-              Wholesome vegetables, crisp seasonal fruits, pure A2 desi cow milk, and
-              cold-pressed groceries harvested at dawn and delivered before 7:00 AM.
+              Mathira Organic Farming brings you wholesome vegetables, crisp seasonal fruits,
+              pure A2 desi cow milk, and wood-pressed groceries harvested at dawn and delivered
+              before 7:00 AM.
             </p>
 
             {/* Action Buttons */}

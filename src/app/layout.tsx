@@ -12,18 +12,58 @@ const fontSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Mathira Organic Farming | Farm-Fresh Organic Produce & Dairy",
+  metadataBase: new URL("https://mathira-web.vercel.app"),
+  title: {
+    default: "Mathira Organic Farming | Farm-Fresh Organic Produce & A2 Dairy",
+    template: "%s | Mathira Organic Farming",
+  },
   description:
-    "Fresh certified organic vegetables, pure A2 desi milk, fruits, and cold-pressed groceries delivered daily before 7 AM from local certified farmers.",
+    "Mathira Organic Farming delivers 100% certified chemical-free vegetables, seasonal fruits, pure A2 desi cow milk, and wood-pressed oils with morning doorstep delivery across Tamil Nadu.",
   keywords: [
-    "organic farming", "organic vegetables", "fresh fruits",
-    "A2 milk", "Mathira Organic", "farm fresh delivery", "healthy organic grocery"
+    "Mathira farming",
+    "Mathira Organic Farming",
+    "Mathira Organic",
+    "organic vegetables Tamil Nadu",
+    "A2 desi cow milk delivery",
+    "farm fresh organic produce",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Mathira Organic Farming | Fresh Organic Produce & Dairy",
-    description: "Farm-fresh certified organic produce delivered straight to your doorstep every morning.",
+    title: "Mathira Organic Farming | Farm-Fresh Organic Produce & A2 Dairy",
+    description:
+      "Mathira Organic Farming delivers 100% certified chemical-free vegetables, fruits, A2 desi cow milk, and wood-pressed oils every morning in Tamil Nadu.",
+    url: "https://mathira-web.vercel.app",
+    siteName: "Mathira Organic Farming",
+    locale: "en_IN",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mathira Organic Farming | Farm-Fresh Organic Produce & A2 Dairy",
+    description:
+      "100% certified chemical-free vegetables, fruits, A2 desi cow milk, and wood-pressed oils delivered every morning in Tamil Nadu.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  // Paste your Google Search Console verification code below when ready
+  verification: {
+    google: "",
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "LocalBusiness"],
+  name: "Mathira Organic Farming",
+  url: "https://mathira-web.vercel.app",
+  email: "support@mathiraorganic.com",
+  areaServed: "Tamil Nadu, India",
+  description:
+    "100% certified chemical-free vegetables, fruits, A2 desi cow milk, and wood-pressed oils delivered every morning in Tamil Nadu.",
 };
 
 export default function RootLayout({
@@ -32,6 +72,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fontSans.variable} scroll-smooth`}>
       <body className="min-h-screen flex flex-col bg-[#FAF9F5] text-slate-900 antialiased font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
