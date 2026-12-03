@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Leaf, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
@@ -10,8 +11,16 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="col-span-1 md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <Leaf className="h-6 w-6 text-emerald-500 fill-emerald-500" />
+            <div className="flex items-center gap-2.5 mb-4">
+              <div className="w-8 h-8 rounded-lg bg-white p-0.5 flex items-center justify-center overflow-hidden">
+                <Image
+                  src="/logo.png"
+                  alt="Mathira Organic"
+                  width={28}
+                  height={28}
+                  className="w-full h-full object-contain"
+                />
+              </div>
               <span className="text-xl font-bold text-white tracking-tight">
                 Mathira<span className="text-emerald-500">Organic</span>
               </span>
@@ -34,22 +43,22 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#features" className="hover:text-emerald-400 transition-colors">
+                <Link href="/#features" className="hover:text-emerald-400 transition-colors">
                   Features
                 </Link>
               </li>
               <li>
-                <Link href="#how-it-works" className="hover:text-emerald-400 transition-colors">
+                <Link href="/#how-it-works" className="hover:text-emerald-400 transition-colors">
                   How It Works
                 </Link>
               </li>
               <li>
-                <Link href="#testimonials" className="hover:text-emerald-400 transition-colors">
+                <Link href="/#testimonials" className="hover:text-emerald-400 transition-colors">
                   Reviews
                 </Link>
               </li>
               <li>
-                <Link href="#download" className="hover:text-emerald-400 transition-colors">
+                <Link href="/#download" className="hover:text-emerald-400 transition-colors">
                   Download App
                 </Link>
               </li>

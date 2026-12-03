@@ -74,8 +74,11 @@ export default function Categories() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {CATEGORIES.map((cat, idx) => (
-            <div
+            <Link
               key={idx}
+              href="https://play.google.com/store/apps/details?id=com.mathira.organicfarming"
+              target="_blank"
+              rel="noopener noreferrer"
               className={`rounded-2xl p-6 border ${cat.border} ${cat.bg} hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group`}
             >
               <div>
@@ -99,10 +102,11 @@ export default function Categories() {
                 <span>Available on App</span>
                 <ArrowUpRight className="h-4 w-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
     </section>
   );
 }
+

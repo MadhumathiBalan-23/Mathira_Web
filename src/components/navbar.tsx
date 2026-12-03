@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { Menu, X, Sprout, ArrowRight } from "lucide-react";
 
 const NAV_LINKS = [
   { name: "Home", href: "/" },
-  { name: "Features", href: "#features" },
-  { name: "How It Works", href: "#how-it-works" },
-  { name: "Categories", href: "#categories" },
-  { name: "Reviews", href: "#testimonials" },
+  { name: "Features", href: "/#features" },
+  { name: "How It Works", href: "/#how-it-works" },
+  { name: "Categories", href: "/#categories" },
+  { name: "Reviews", href: "/#testimonials" },
   { name: "Privacy Policy", href: "/privacy-policy" },
 ];
 
@@ -19,13 +20,18 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-emerald-950/5 bg-[#FAF9F5]/90 backdrop-blur-md">
       <div className="flex items-center justify-between px-6 py-4 mx-auto max-w-7xl">
-        {/* Brand Logo */}
         <Link
           href="/"
           className="flex items-center gap-2.5 text-emerald-950 font-extrabold text-xl tracking-tight group"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-800 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-emerald-900/10 group-hover:scale-105 transition-transform">
-            <Sprout className="h-5 w-5" />
+          <div className="w-10 h-10 rounded-xl bg-white border border-emerald-900/10 flex items-center justify-center p-0.5 shadow-md shadow-emerald-900/10 group-hover:scale-105 transition-transform overflow-hidden">
+            <Image
+              src="/logo.png"
+              alt="Mathira Organic"
+              width={36}
+              height={36}
+              className="w-full h-full object-contain"
+            />
           </div>
           <div className="flex flex-col">
             <span className="leading-tight">
