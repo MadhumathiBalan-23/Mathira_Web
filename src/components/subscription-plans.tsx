@@ -17,7 +17,8 @@ const FREQUENCIES = [
   {
     name: "Daily Plan",
     tag: "Most Popular",
-    badgeStyle: "text-emerald-800 bg-emerald-50 border-emerald-200",
+    cardStyle: "bg-gradient-to-br from-emerald-50/90 via-white to-white border-emerald-200/80",
+    badgeStyle: "text-emerald-800 bg-emerald-100/80 border-emerald-200",
     sparkleColor: "text-emerald-600",
     description:
       "Fresh A2 cow milk, greens, and daily essentials dropped at your door every single morning.",
@@ -26,7 +27,8 @@ const FREQUENCIES = [
   {
     name: "Alternate Days",
     tag: "Balanced",
-    badgeStyle: "text-sky-800 bg-sky-50 border-sky-200",
+    cardStyle: "bg-gradient-to-br from-sky-50/90 via-white to-white border-sky-200/80",
+    badgeStyle: "text-sky-800 bg-sky-100/80 border-sky-200",
     sparkleColor: "text-sky-600",
     description:
       "Ideal for smaller households — automatic delivery every other day without overstocking.",
@@ -35,7 +37,8 @@ const FREQUENCIES = [
   {
     name: "Weekly & Custom Days",
     tag: "Flexible",
-    badgeStyle: "text-violet-800 bg-violet-50 border-violet-200",
+    cardStyle: "bg-gradient-to-br from-violet-50/90 via-white to-white border-violet-200/80",
+    badgeStyle: "text-violet-800 bg-violet-100/80 border-violet-200",
     sparkleColor: "text-violet-600",
     description:
       "Pick your exact weekdays (Mon–Sun) and even swap in an alternative organic product for variety.",
@@ -44,7 +47,8 @@ const FREQUENCIES = [
   {
     name: "Monthly Staples",
     tag: "Best Value",
-    badgeStyle: "text-amber-800 bg-amber-50 border-amber-200",
+    cardStyle: "bg-gradient-to-br from-amber-50/90 via-white to-white border-amber-200/80",
+    badgeStyle: "text-amber-800 bg-amber-100/80 border-amber-200",
     sparkleColor: "text-amber-600",
     description:
       "Automate cold-pressed oils, unpolished grains, raw honey, and dry fruits once every month.",
@@ -79,7 +83,7 @@ export default function SubscriptionPlans() {
   return (
     <section
       id="subscriptions"
-      className="scroll-mt-20 py-8 lg:py-10 bg-white border-t border-stone-200/80"
+      className="scroll-mt-20 py-8 lg:py-10 bg-gradient-to-b from-sky-50/40 via-white to-emerald-50/40 border-t border-stone-200/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
@@ -90,8 +94,8 @@ export default function SubscriptionPlans() {
           transition={{ duration: 0.55, ease: EASE_ORGANIC }}
           className="text-center max-w-2xl mx-auto mb-6"
         >
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 border border-green-200/70 text-[#14532D] text-xs font-semibold uppercase tracking-wider mb-2.5">
-            <CalendarDays className="h-3.5 w-3.5 text-[#16A34A]" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-500 text-white text-xs font-semibold uppercase tracking-wider mb-2.5 shadow-xs">
+            <CalendarDays className="h-3.5 w-3.5 text-amber-200" />
             <span>Smart App Subscriptions • Save 10%</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 mb-2">
@@ -111,7 +115,7 @@ export default function SubscriptionPlans() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE_ORGANIC }}
-              className="h-full flex flex-col justify-between text-left bg-[#FAF9F6] rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:border-green-600/35 transition-colors duration-300"
+              className={`h-full flex flex-col justify-between text-left rounded-2xl p-5 border shadow-sm transition-colors duration-300 ${plan.cardStyle}`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -144,7 +148,7 @@ export default function SubscriptionPlans() {
         </div>
 
         {/* App Control Bar */}
-        <div className="rounded-2xl bg-[#FAF9F6] border border-stone-200/80 p-5 lg:p-6 shadow-sm">
+        <div className="rounded-2xl bg-gradient-to-r from-emerald-50/80 via-sky-50/60 to-amber-50/80 border border-emerald-200/70 p-5 lg:p-6 shadow-sm">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {APP_CONTROLS.map((ctrl) => {
               const Icon = ctrl.icon;

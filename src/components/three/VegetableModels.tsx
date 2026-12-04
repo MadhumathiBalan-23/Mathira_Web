@@ -215,3 +215,101 @@ export function LeafyGreens3D({
     </Float>
   );
 }
+
+/**
+ * Curved tapered Green Chilli using TubeGeometry along a CatmullRomCurve3.
+ */
+export function GreenChilli3D({
+  position = [0, 0, 0],
+  scale = 1,
+}: {
+  position?: [number, number, number];
+  scale?: number;
+}) {
+  const ref = useRef<THREE.Group>(null);
+  const chilliGeo = useMemo(() => {
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0.35, 0),
+      new THREE.Vector3(0.06, 0.12, 0.02),
+      new THREE.Vector3(0.04, -0.15, 0.04),
+      new THREE.Vector3(-0.08, -0.38, 0.02),
+    ]);
+    const geo = new THREE.TubeGeometry(curve, 20, 0.065, 12, false);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i);
+      const t = Math.max(0.18, (y + 0.4) / 0.8);
+      pos.setX(i, pos.getX(i) * t);
+      pos.setZ(i, pos.getZ(i) * t);
+    }
+    geo.computeVertexNormals();
+    return geo;
+  }, []);
+
+  useEffect(() => () => chilliGeo.dispose(), [chilliGeo]);
+
+  useFrame((state) => {
+    if (ref.current) {
+      ref.current.rotation.y = state.clock.getElapsedTime() * 0.55;
+    }
+  });
+
+  return (
+    <Float speed={2.2} floatIntensity={0.35} rotationIntensity={0.22}>
+      <group ref={ref} position={position} scale={scale}>
+        <mesh geometry={chilliGeo} castShadow>
+          <meshStandardMaterial color="#15803d" roughness={0.28} metalness={0.05} />
+        </mesh>
+        <mesh position={[0, 0.4, 0]} rotation={[0, 0, -0.2]}>
+          <cylinderGeometry args={[0.02, 0.035, 0.12, 8]} />
+          <meshStandardMaterial color="#166534" roughness={0.65} />
+        </mesh>
+      </group>
+    </Float>
+  );
+}
+
+/**
+ * Ribbed organic Pumpkin using multiple radial lobes + curled stem.
+ */
+export function Pumpkin3D({
+  position = [0, 0, 0],
+  scale = 1,
+}: {
+  position?: [number, number, number];
+  scale?: number;
+}) {
+  const ref = useRef<THREE.Group>(null);
+
+  useFrame((state) => {
+    if (ref.current) {
+      ref.current.rotation.y = -state.clock.getElapsedTime() * 0.35;
+    }
+  });
+
+  return (
+    <Float speed={1.5} floatIntensity={0.3} rotationIntensity={0.15}>
+      <group ref={ref} position={position} scale={scale}>
+        {Array.from({ length: 8 }, (_, i) => {
+          const angle = (i / 8) * Math.PI * 2;
+          return (
+            <mesh
+              key={i}
+              position={[Math.cos(angle) * 0.08, 0, Math.sin(angle) * 0.08]}
+              scale={[0.88, 0.72, 0.88]}
+              castShadow
+            >
+              <sphereGeometry args={[0.32, 16, 16]} />
+              <meshStandardMaterial color="#ea580c" roughness={0.45} />
+            </mesh>
+          );
+        })}
+        {/* Stem */}
+        <mesh position={[0, 0.28, 0]} rotation={[0.12, 0, 0.15]}>
+          <cylinderGeometry args={[0.035, 0.06, 0.16, 8]} />
+          <meshStandardMaterial color="#3f6212" roughness={0.85} />
+        </mesh>
+      </group>
+    </Float>
+  );
+}

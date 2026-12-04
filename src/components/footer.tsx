@@ -6,7 +6,11 @@ import { Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-stone-800 bg-[#0F172A] text-stone-400">
+    <footer className="relative border-t border-emerald-900/40 bg-gradient-to-b from-[#064E3B] via-[#0F172A] to-[#020617] text-stone-300">
+      <div
+        aria-hidden="true"
+        className="h-[3px] w-full bg-gradient-to-r from-[#16A34A] via-[#0EA5E9] to-[#F59E0B]"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
           {/* Brand */}
@@ -43,23 +47,28 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#features" className="hover:text-[#16A34A] transition-colors">
-                  Features
+                <Link href="/about" className="hover:text-[#16A34A] transition-colors">
+                  About Us
                 </Link>
               </li>
               <li>
-                <Link href="/#how-it-works" className="hover:text-[#16A34A] transition-colors">
+                <Link href="/categories" className="hover:text-[#16A34A] transition-colors">
+                  Categories
+                </Link>
+              </li>
+              <li>
+                <Link href="/subscriptions" className="hover:text-[#16A34A] transition-colors">
+                  Subscriptions
+                </Link>
+              </li>
+              <li>
+                <Link href="/how-it-works" className="hover:text-[#16A34A] transition-colors">
                   How It Works
                 </Link>
               </li>
               <li>
-                <Link href="/#testimonials" className="hover:text-[#16A34A] transition-colors">
+                <Link href="/reviews" className="hover:text-[#16A34A] transition-colors">
                   Reviews
-                </Link>
-              </li>
-              <li>
-                <Link href="/#download" className="hover:text-[#16A34A] transition-colors">
-                  Download App
                 </Link>
               </li>
             </ul>

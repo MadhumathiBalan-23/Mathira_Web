@@ -4,8 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Sparkles, Milk, Sprout, Egg, Sun, CheckCircle2 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import Tilt3D from "../tilt-3d";
 
 type ShowcaseKey = "milk" | "vegetables" | "eggs" | "honey";
 
@@ -112,85 +110,53 @@ export default function ProductShowcase3D() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch bg-white rounded-2xl p-4 sm:p-5 lg:p-6 border border-stone-200/80 shadow-sm">
-          {/* Left Animated Product Image Stage */}
+          {/* Left Product Image Stage */}
           <div className="lg:col-span-6 flex">
-            <Tilt3D
-              maxTilt={6}
-              glowColor="rgba(22, 163, 74, 0.18)"
-              className="w-full"
+            <div
+              className={`h-64 sm:h-80 lg:h-full lg:min-h-[320px] w-full rounded-2xl bg-gradient-to-br ${current.stageBg} border border-stone-200/80 overflow-hidden relative shadow-xs`}
             >
-              <div
-                className={`h-64 sm:h-80 lg:h-full lg:min-h-[320px] w-full rounded-2xl bg-gradient-to-br ${current.stageBg} border border-stone-200/80 overflow-hidden relative shadow-xs`}
-              >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.key}
-                    initial={{ opacity: 0.4, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0.4, scale: 0.98 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0"
-                  >
-                    <motion.div
-                      animate={{ scale: [1, 1.06, 1] }}
-                      transition={{
-                        duration: 9,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                      className="w-full h-full relative"
-                    >
-                      <Image
-                        src={current.imageUrl}
-                        alt={current.title}
-                        fill
-                        className="object-cover object-center"
-                      />
-                    </motion.div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-stone-950/60 via-stone-950/10 to-transparent" />
-                  </motion.div>
-                </AnimatePresence>
+              <Image
+                src={current.imageUrl}
+                alt={current.title}
+                fill
+                className="object-cover object-center transition-all duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/60 via-stone-950/10 to-transparent" />
 
-                {/* Top Floating Badge */}
-                <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-xs font-semibold text-[#14532D] border border-stone-200/80 shadow-xs">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" />
-                  <span>{current.highlight}</span>
-                </div>
-
-                {/* Bottom Overlay Info */}
-                <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-3">
-                  <div className="bg-white/95 backdrop-blur-xs px-3.5 py-2 rounded-xl border border-stone-200/80 shadow-xs text-left">
-                    <p className="text-xs font-bold text-stone-900">
-                      {current.title}
-                    </p>
-                    <p className="text-[11px] text-stone-500">{current.unit}</p>
-                  </div>
-                  <span className="bg-[#14532D] text-white px-3.5 py-2 rounded-xl text-sm font-bold shadow-xs shrink-0">
-                    {current.price}
-                  </span>
-                </div>
+              <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-xs font-semibold text-[#14532D] border border-stone-200/80 shadow-xs">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" />
+                <span>{current.highlight}</span>
               </div>
-            </Tilt3D>
+
+              <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-3">
+                <div className="bg-white/95 px-3.5 py-2 rounded-xl border border-stone-200/80 shadow-xs text-left">
+                  <p className="text-xs font-bold text-stone-900">
+                    {current.title}
+                  </p>
+                  <p className="text-[11px] text-stone-500">{current.unit}</p>
+                </div>
+                <span className="bg-[#14532D] text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow-xs shrink-0">
+                  {current.badge}
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* Right Product Selector & Interactive CTA Buttons */}
           <div className="lg:col-span-6 flex flex-col justify-between gap-4 text-left">
-            {/* Interactive Selector Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {SHOWCASE_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const isSelected = item.key === active;
                 return (
-                  <motion.button
+                  <button
                     key={item.key}
                     type="button"
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.98 }}
                     onClick={() => setActive(item.key)}
                     className={`relative flex items-center gap-3 p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       isSelected
                         ? item.activeTab
-                        : "bg-[#FAF9F6] border-stone-200/80 text-stone-700 hover:bg-white hover:border-stone-300 hover:shadow-xs"
+                        : "bg-[#FAF9F6] border-stone-200/80 text-stone-700 hover:bg-white hover:border-stone-300"
                     }`}
                   >
                     <div
@@ -206,26 +172,22 @@ export default function ProductShowcase3D() {
                       <p className="text-xs sm:text-sm font-semibold truncate">
                         {item.title}
                       </p>
-                      <p className="text-[11px] text-stone-500 font-medium">
-                        {item.price} • {item.unit.split("•")[0].trim()}
+                      <p className="text-[11px] text-stone-500 font-medium truncate">
+                        {item.unit}
                       </p>
                     </div>
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>
 
-            {/* Active Product Details Card */}
             <div className="p-4 sm:p-5 rounded-xl bg-[#FAF9F6] border border-stone-200/80 space-y-2 flex-1 flex flex-col justify-center">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#14532D] bg-green-50 border border-green-200/70 px-2.5 py-0.5 rounded-full">
                   {current.badge}
                 </span>
-                <span className="text-base font-bold text-[#14532D]">
-                  {current.price}{" "}
-                  <span className="text-xs font-normal text-stone-500">
-                    ({current.unit})
-                  </span>
+                <span className="text-xs font-medium text-stone-500">
+                  {current.unit}
                 </span>
               </div>
               <h3 className="text-lg font-semibold text-stone-900">
@@ -236,28 +198,23 @@ export default function ProductShowcase3D() {
               </p>
             </div>
 
-            {/* Interactive Action Buttons */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
-                <Link
-                  href="https://play.google.com/store/apps/details?id=com.mathira.organicfarming"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#14532D] via-[#15803D] to-[#16A34A] hover:brightness-110 text-white px-5 py-3 rounded-xl text-sm font-semibold transition-all shadow-md shadow-emerald-900/15 group"
-                >
-                  <span>Order &amp; Subscribe in App</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </motion.div>
+              <Link
+                href="https://play.google.com/store/apps/details?id=com.mathira.organicfarming"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#14532D] via-[#15803D] to-[#16A34A] hover:brightness-110 text-white px-5 py-3 rounded-xl text-sm font-semibold transition-all shadow-md shadow-emerald-900/15"
+              >
+                <span>Order &amp; Subscribe in App</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
 
-              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
-                <Link
-                  href="/#subscriptions"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50/70 border border-stone-200 hover:border-emerald-400 text-stone-800 hover:text-[#14532D] px-5 py-3 rounded-xl text-sm font-semibold transition-all shadow-xs"
-                >
-                  <span>View 30-Day Plans</span>
-                </Link>
-              </motion.div>
+              <Link
+                href="/subscriptions"
+                className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50/70 border border-stone-200 hover:border-emerald-400 text-stone-800 hover:text-[#14532D] px-5 py-3 rounded-xl text-sm font-semibold transition-all shadow-xs"
+              >
+                <span>View 30-Day Plans</span>
+              </Link>
             </div>
           </div>
         </div>

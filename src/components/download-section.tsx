@@ -16,14 +16,14 @@ export default function DownloadSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.55, ease: EASE_ORGANIC }}
-          className="relative rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#15803D] to-[#0F766E] text-white p-6 sm:p-10 lg:p-12 overflow-hidden shadow-md border border-emerald-800/30"
+          className="relative isolate rounded-2xl bg-gradient-to-br from-[#065F46] via-[#0D9488] to-[#B45309] text-white p-6 sm:p-10 lg:p-12 overflow-hidden shadow-lg border border-emerald-700/30"
         >
           {/* Atmospheric Farm Background Image & Glows */}
           <Image
             src="/images/farm-dawn-bg.jpg"
             alt=""
             fill
-            className="object-cover object-center opacity-20 mix-blend-luminosity pointer-events-none"
+            className="z-0 object-cover object-center opacity-20 mix-blend-luminosity pointer-events-none"
           />
           <div className="absolute top-0 right-0 w-96 h-96 bg-green-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -48,7 +48,7 @@ export default function DownloadSection() {
               <motion.div whileTap={{ scale: 0.97 }}>
                 <Link
                   href="https://play.google.com/store/apps/details?id=com.mathira.organicfarming"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-white hover:bg-green-50 text-[#14532D] px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base shadow-sm transition-colors"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-gradient-to-r from-amber-300 via-yellow-200 to-white hover:brightness-105 text-[#14532D] px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base shadow-md transition-all"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

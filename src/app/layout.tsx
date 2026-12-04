@@ -22,19 +22,27 @@ const fontOutfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL("https://mathira-web.vercel.app"),
   title: {
-    default: "Mathira Organic Farming | Farm-Fresh Organic Produce & A2 Dairy",
+    default:
+      "Mathira Organic Farming | Best Organic Farming & Fresh A2 Milk in Tamil Nadu",
     template: "%s | Mathira Organic Farming",
   },
   description:
-    "Mathira Organic Farming delivers 100% certified chemical-free vegetables, seasonal fruits, pure A2 desi cow milk, and wood-pressed oils with morning doorstep delivery across Tamil Nadu.",
+    "Mathira Organic Farming is one of the best organic farming platforms in Tamil Nadu, delivering 100% certified chemical-free vegetables, seasonal fruits, pure A2 desi cow milk in glass bottles, wood-pressed oils, and millets before 7:00 AM.",
   keywords: [
+    "best organic farming",
+    "best organic farming in Tamil Nadu",
+    "best organic farming in India",
+    "best organic farming app",
+    "best organic farm fresh vegetables",
     "Mathira Organic Farming",
     "Mathira Organic",
     "Mathira farming",
+    "organic farming Tamil Nadu",
     "organic vegetables delivery Tamil Nadu",
     "chemical free vegetables online",
     "fresh organic vegetables Chennai",
     "organic vegetables Coimbatore",
+    "organic farming Salem",
     "A2 desi cow milk delivery",
     "Gir cow A2 milk glass bottle",
     "morning milk subscription app",
@@ -49,9 +57,10 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Mathira Organic Farming | Farm-Fresh Organic Produce & A2 Dairy",
+    title:
+      "Mathira Organic Farming | Best Organic Farming & Fresh A2 Dairy in Tamil Nadu",
     description:
-      "Mathira Organic Farming delivers 100% certified chemical-free vegetables, fruits, A2 desi cow milk, and wood-pressed oils every morning in Tamil Nadu.",
+      "Discover the best organic farming produce—100% chemical-free vegetables, fruits, A2 desi cow milk, and wood-pressed oils delivered every morning before 7:00 AM.",
     url: "https://mathira-web.vercel.app",
     siteName: "Mathira Organic Farming",
     locale: "en_IN",
@@ -59,9 +68,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mathira Organic Farming | Farm-Fresh Organic Produce & A2 Dairy",
+    title:
+      "Mathira Organic Farming | Best Organic Farming & Fresh A2 Dairy",
     description:
-      "100% certified chemical-free vegetables, fruits, A2 desi cow milk, and wood-pressed oils delivered every morning in Tamil Nadu.",
+      "100% certified chemical-free vegetables, fruits, A2 desi cow milk, and wood-pressed oils from the best organic farms in Tamil Nadu.",
   },
   robots: {
     index: true,
@@ -79,19 +89,32 @@ const jsonLd = {
     {
       "@type": ["Organization", "LocalBusiness"],
       name: "Mathira Organic Farming",
+      alternateName: ["Mathira Organic", "Best Organic Farming Tamil Nadu"],
       url: "https://mathira-web.vercel.app",
       logo: "https://mathira-web.vercel.app/logo.png",
       email: "support@mathiraorganic.com",
       telephone: "+91-98765-43210",
-      areaServed: ["Chennai", "Coimbatore", "Madurai", "Tamil Nadu", "India"],
+      areaServed: ["Chennai", "Coimbatore", "Salem", "Madurai", "Tamil Nadu", "India"],
       priceRange: "₹₹",
+      knowsAbout: [
+        "Best Organic Farming",
+        "Chemical-Free Vegetables",
+        "A2 Desi Cow Milk",
+        "Wood-Pressed Marachekku Oils",
+        "Natural Farm-to-Home Delivery",
+      ],
       description:
-        "100% certified chemical-free vegetables, fruits, A2 desi cow milk, wood-pressed oils, and millets delivered every morning before 7:00 AM across Tamil Nadu.",
+        "Best organic farming platform in Tamil Nadu delivering 100% certified chemical-free vegetables, fruits, A2 desi cow milk, wood-pressed oils, and millets every morning before 7:00 AM.",
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: "4.9",
         reviewCount: "10000",
       },
+    },
+    {
+      "@type": "WebSite",
+      name: "Mathira Organic Farming",
+      url: "https://mathira-web.vercel.app",
     },
     {
       "@type": "MobileApplication",

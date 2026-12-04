@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, FileText, Mail, Phone, MapPin } from "lucide-react";
+import { ArrowLeft, Mail, Phone, MapPin } from "lucide-react";
+import PageBanner from "@/components/page-banner";
 
 export const metadata = {
   title: "Terms of Service | Mathira Organic Farming",
@@ -52,9 +53,21 @@ const TERMS_SECTIONS = [
 
 export default function TermsOfService() {
   return (
-    <div className="min-h-screen bg-[#FAF9F6] py-8 lg:py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav className="mb-6">
+    <div className="min-h-screen bg-[#FAF9F6]">
+      <PageBanner
+        eyebrow="Service Agreement"
+        title="Terms of"
+        highlight="Service"
+        subtitle={`Last updated: ${new Date().toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })}`}
+        pillGradient="from-amber-500 via-orange-500 to-rose-500"
+      />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+        <nav className="mb-5">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#14532D] hover:text-[#16A34A] transition-colors"
@@ -64,24 +77,8 @@ export default function TermsOfService() {
           </Link>
         </nav>
 
-        <article className="bg-white rounded-2xl border border-stone-200/80 p-6 sm:p-10 shadow-sm">
-          <header className="pb-6 mb-8 border-b border-stone-200/80">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 border border-green-200/70 text-[#14532D] text-xs font-semibold uppercase tracking-wider mb-3">
-              <FileText className="h-3.5 w-3.5 text-[#16A34A]" />
-              <span>Service Agreement</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 mb-2">
-              Terms of Service
-            </h1>
-            <p className="text-sm text-stone-500">
-              Last updated:{" "}
-              {new Date().toLocaleDateString("en-IN", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
-            </p>
-          </header>
+        <div className="p-[1.5px] rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-400 to-amber-400 shadow-md">
+          <article className="bg-white rounded-[15px] p-6 sm:p-10">
 
           <div className="space-y-8">
             {TERMS_SECTIONS.map((sec) => (
@@ -130,23 +127,24 @@ export default function TermsOfService() {
                 </Link>
                 , please reach out to us:
               </p>
-              <div className="p-5 bg-[#FAF9F6] rounded-xl border border-stone-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-stone-700">
+              <div className="p-5 bg-gradient-to-r from-emerald-50/80 via-sky-50/60 to-amber-50/80 rounded-xl border border-emerald-200/70 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-stone-700">
                 <div className="flex items-start gap-2.5">
                   <Mail className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" />
                   <span className="break-all font-medium">support@mathiraorganic.com</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Phone className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" />
+                  <Phone className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
                   <span className="font-medium">+91 98765 43210</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" />
+                  <MapPin className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
                   <span className="font-medium">Salem, Tamil Nadu, India</span>
                 </div>
               </div>
             </section>
           </div>
-        </article>
+          </article>
+        </div>
       </div>
     </div>
   );
