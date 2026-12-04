@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --color-organic-bg: #FAF9F5;
+  --color-organic-bg: #FAF9F6;
   --color-organic-card: #FFFFFF;
-  --color-organic-dark: #064E3B;
-  --color-organic-emerald: #059669;
-  --color-organic-light: #ECFDF5;
-  --color-organic-accent: #10B981;
+  --color-organic-dark: #14532D;
+  --color-organic-emerald: #16A34A;
+  --color-organic-light: #F0FDF4;
+  --color-organic-accent: #16A34A;
   --color-organic-amber: #D97706;
 }
 
@@ -19,14 +19,23 @@
   --color-organic-accent: var(--color-organic-accent);
   --color-organic-amber: var(--color-organic-amber);
 
-  --color-emerald-50: #ECFDF5;
-  --color-emerald-100: #D1FAE5;
-  --color-emerald-200: #A7F3D0;
-  --color-emerald-600: #059669;
-  --color-emerald-700: #047857;
-  --color-emerald-800: #065F46;
-  --color-emerald-900: #064E3B;
-  --color-emerald-950: #022C22;
+  --color-emerald-50: #F0FDF4;
+  --color-emerald-100: #DCFCE7;
+  --color-emerald-200: #BBF7D0;
+  --color-emerald-600: #16A34A;
+  --color-emerald-700: #15803D;
+  --color-emerald-800: #166534;
+  --color-emerald-900: #14532D;
+  --color-emerald-950: #052E16;
+
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-outfit), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body,
+main {
+  overflow-x: clip;
 }
 
 html {
@@ -35,10 +44,25 @@ html {
 
 body {
   background-color: var(--color-organic-bg);
-  color: #0F172A;
-  font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  background-image:
+    radial-gradient(at 10% 8%, rgba(22, 163, 74, 0.1) 0px, transparent 48%),
+    radial-gradient(at 90% 15%, rgba(245, 158, 11, 0.09) 0px, transparent 45%),
+    radial-gradient(at 80% 60%, rgba(14, 165, 233, 0.06) 0px, transparent 48%),
+    radial-gradient(at 20% 85%, rgba(244, 63, 94, 0.05) 0px, transparent 50%);
+  color: #1C1917;
+  font-family: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-outfit), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+p {
+  line-height: 1.6;
 }
 
 /* Custom subtle scrollbar */

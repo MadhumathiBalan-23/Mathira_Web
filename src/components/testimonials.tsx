@@ -1,6 +1,9 @@
 "use client";
 
 import { Star, Quote, CheckCircle } from "lucide-react";
+import { motion } from "framer-motion";
+
+const EASE_ORGANIC = [0.22, 1, 0.36, 1] as const;
 
 const TESTIMONIALS = [
   {
@@ -31,54 +34,66 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="px-6 py-20 md:py-32 bg-white border-t border-slate-100">
-      <div className="mx-auto max-w-7xl">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
+    <section id="testimonials" className="scroll-mt-20 py-8 lg:py-10 bg-white border-t border-stone-200/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 1, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55, ease: EASE_ORGANIC }}
+          className="text-center max-w-2xl mx-auto mb-6"
+        >
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-900 text-xs font-semibold uppercase tracking-wider mb-2.5">
             <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
             <span>Trusted By 10,000+ Happy Families</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 mb-2">
             Loved By Health-Conscious Homes
           </h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-base md:text-lg">
+          <p className="text-sm sm:text-base leading-relaxed text-stone-600">
             Real reviews from customers who switched to authentic organic doorstep deliveries.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
           {TESTIMONIALS.map((t, idx) => (
-            <div
+            <motion.div
               key={idx}
-              className="bg-[#FAF9F5] rounded-3xl p-8 border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between"
+              initial={{ opacity: 1, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE_ORGANIC }}
+              className="h-full flex flex-col justify-between text-left bg-[#FAF9F6] rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:border-green-600/35 transition-colors duration-300"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-between mb-3">
                   <div className="flex text-amber-400">
                     {[...Array(t.rating)].map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-amber-400" />
                     ))}
                   </div>
-                  <Quote className="h-6 w-6 text-emerald-800/20" />
+                  <Quote className="h-5 w-5 text-green-700/25 shrink-0" />
                 </div>
-                <p className="text-slate-700 text-sm md:text-base leading-relaxed mb-6 italic">
-                  "{t.comment}"
+                <p className="text-sm sm:text-base leading-relaxed text-stone-600 mb-4">
+                  &ldquo;{t.comment}&rdquo;
                 </p>
               </div>
 
-              <div className="flex items-center gap-3.5 pt-4 border-t border-slate-200/60">
-                <div className="w-11 h-11 rounded-2xl bg-emerald-800 text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+              <div className="flex items-center gap-3 pt-4 border-t border-stone-100">
+                <div className="w-10 h-10 rounded-full bg-green-50 text-green-700 font-bold flex items-center justify-center text-sm shrink-0">
                   {t.name[0]}
                 </div>
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                    {t.name}
-                    <CheckCircle className="h-4 w-4 text-emerald-600 inline" />
-                  </h4>
-                  <p className="text-xs text-slate-500">{t.role} • {t.city}</p>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-stone-900 flex items-center gap-1.5">
+                    <span className="truncate">{t.name}</span>
+                    <CheckCircle className="h-4 w-4 text-[#16A34A] shrink-0" />
+                  </h3>
+                  <p className="text-xs text-stone-500 truncate">
+                    {t.role} • {t.city}
+                  </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
